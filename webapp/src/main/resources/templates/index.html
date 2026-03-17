@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="bg-ornament"></div>
+  <header class="topbar">
+    <div>
+      <h1>Library HQ</h1>
+      <p>Web-based Lending and Inventory Control</p>
+    </div>
+    <div class="chip">Fine: ₹<span id="finePerDay" th:text="${finePerDay}">2.0</span>/day</div>
+  </header>
+
+  <main class="layout">
+    <aside class="nav">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="books">Books</button>
+      <button class="nav-btn" data-tab="members">Members</button>
+      <button class="nav-btn" data-tab="transactions">Transactions</button>
+    </aside>
+
+    <section class="panel-wrap">
+      <section class="tab active" id="dashboard">
+        <div class="cards" id="stats"></div>
+        <div class="panel">
+          <h2>Recent Transactions</h2>
+          <table id="recentTable">
+            <thead><tr><th>ID</th><th>Book</th><th>Member</th><th>Issue</th><th>Due</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab" id="books">
+        <div class="panel">
+          <div class="toolbar">
+            <h2>Book Inventory</h2>
+            <input id="bookSearch" placeholder="Search books" />
+          </div>
+          <form id="bookForm" class="grid-form">
+            <input name="title" placeholder="Title" required />
+            <input name="author" placeholder="Author" required />
+            <input name="isbn" placeholder="ISBN" />
+            <input name="category" placeholder="Category" />
+            <input name="totalCopies" type="number" min="1" value="1" required />
+            <button type="submit">Save Book</button>
+          </form>
+          <table id="bookTable">
+            <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Total</th><th>Avail</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab" id="members">
+        <div class="panel">
+          <div class="toolbar">
+            <h2>Members</h2>
+            <input id="memberSearch" placeholder="Search members" />
+          </div>
+          <form id="memberForm" class="grid-form">
+            <input name="name" placeholder="Name" required />
+            <input name="email" placeholder="Email" />
+            <input name="phone" placeholder="Phone" />
+            <select name="status"><option>ACTIVE</option><option>INACTIVE</option></select>
+            <button type="submit">Save Member</button>
+          </form>
+          <table id="memberTable">
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab" id="transactions">
+        <div class="panel split">
+          <div>
+            <h2>Issue Book</h2>
+            <form id="issueForm" class="grid-form">
+              <select name="memberId" id="issueMember" required></select>
+              <select name="bookId" id="issueBook" required></select>
+              <input name="dueDate" id="dueDate" required />
+              <button type="submit">Issue</button>
+            </form>
+          </div>
+          <div>
+            <h2>Return Book</h2>
+            <table id="issuedTable">
+              <thead><tr><th>ID</th><th>Book</th><th>Member</th><th>Due</th><th>Fine Preview</th><th>Action</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <h2>Transaction History</h2>
+            <select id="txFilter"><option value="">All</option><option value="ISSUED">Issued</option><option value="RETURNED">Returned</option></select>
+          </div>
+          <table id="txTable">
+            <thead><tr><th>ID</th><th>Book</th><th>Member</th><th>Issue</th><th>Due</th><th>Return</th><th>Fine</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>window.defaultLoanDays = [[${defaultLoanDays}]];</script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
